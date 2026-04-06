@@ -1,6 +1,6 @@
 # SDR Platform Consolidated Repository
 
-This is the consolidated working repository merged from the staged build passes in the project conversation.
+This is the consolidated working repository merged from the staged build passes in the project
 
 ## Open in Visual Studio
 - Native/C++: open the repository root as a CMake project in **Visual Studio 2022**
