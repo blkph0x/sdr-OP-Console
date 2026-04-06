@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -Wl,--dependency-file=CMakeFiles/sdr_audio_bridge.dir/link.d -shared -Wl,-soname,sdr_audio_bridge.so -o sdr_audio_bridge.so CMakeFiles/sdr_audio_bridge.dir/audio/interop/src/audio_c_api.cpp.o  libsdr_audio_devices.a libsdr_audio_playback.a

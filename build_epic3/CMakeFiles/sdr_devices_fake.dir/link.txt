@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_devices_fake.a CMakeFiles/sdr_devices_fake.dir/devices/fake/src/fake_radio_device.cpp.o
+/usr/bin/ranlib libsdr_devices_fake.a

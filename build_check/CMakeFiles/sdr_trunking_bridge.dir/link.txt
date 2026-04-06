@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -Wl,--dependency-file=CMakeFiles/sdr_trunking_bridge.dir/link.d -shared -Wl,-soname,sdr_trunking_bridge.so -o sdr_trunking_bridge.so CMakeFiles/sdr_trunking_bridge.dir/decoders/interop/src/trunking_c_api.cpp.o  libsdr_decoders_core.a

@@ -1,0 +1,276 @@
+<Window x:Class="Sdr.WindowsShell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Sdr.WindowsShell.Controls"
+        Title="SDR Operator Console" Height="920" Width="1500">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <TextBlock Text="SDR Operator Console" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Margin="16,6,0,0" Text="scientific capture / live monitoring / scheduling / reports" Foreground="Gray"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <TextBlock Text="{Binding UiStatusSummary}" TextWrapping="Wrap"/>
+        </Border>
+
+        <TabControl Grid.Row="2">
+            <TabItem Header="Live Monitor">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <GroupBox Header="Session" Grid.Column="0" Grid.Row="0" Margin="0,0,8,8">
+                        <Grid Margin="8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0"><TextBlock Text="Detected Device" FontWeight="Bold"/><ComboBox ItemsSource="{Binding AvailableDevices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="DisplayName"/></StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0"><TextBlock Text="Device Status" FontWeight="Bold"/><TextBlock Text="{Binding DeviceStatus}" TextWrapping="Wrap"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Device Id" FontWeight="Bold"/><TextBlock Text="{Binding LiveSession.DeviceId}"/></StackPanel>
+                            <StackPanel Grid.Column="3"><TextBlock Text="Center Freq" FontWeight="Bold"/><TextBlock Text="{Binding LiveSession.CenterFrequencyHz, StringFormat=F0}"/></StackPanel>
+                            <StackPanel Grid.Column="4"><TextBlock Text="Sample Rate" FontWeight="Bold"/><TextBlock Text="{Binding LiveSession.SampleRateSps, StringFormat=F0}"/></StackPanel>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Spectrum" Grid.Column="0" Grid.Row="1" Margin="0,0,8,8">
+                        <Grid Margin="8">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,8">
+                                <StackPanel><TextBlock Text="Start" FontWeight="Bold"/><TextBlock Text="{Binding SpectrumStartFrequencyHz, StringFormat=F0}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Center" FontWeight="Bold"/><TextBlock Text="{Binding LiveSession.CenterFrequencyHz, StringFormat=F0}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Stop" FontWeight="Bold"/><TextBlock Text="{Binding SpectrumStopFrequencyHz, StringFormat=F0}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Peak" FontWeight="Bold"/><TextBlock><Run Text="{Binding SpectrumPeakFrequencyHz, StringFormat=F0}"/><Run Text=" Hz @ "/><Run Text="{Binding SpectrumPeakPowerDb, StringFormat=F1}"/><Run Text=" dB"/></TextBlock></StackPanel>
+                            </UniformGrid>
+                            <controls:SpectrumChartControl Grid.Row="1" Samples="{Binding LiveSession.Spectrum.PowerDb}"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Waterfall" Grid.Column="0" Grid.Row="2" Margin="0,0,8,0"><Grid Margin="8"><controls:WaterfallHeatmapControl Rows="{Binding LiveSession.WaterfallRows}"/></Grid></GroupBox>
+                    <GroupBox Header="Operations" Grid.Column="1" Grid.Row="0" Grid.RowSpan="3">
+                        <DockPanel Margin="8">
+                            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Button Content="Start" Command="{Binding StartMonitoringCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Stop" Command="{Binding StopMonitoringCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Step Scan" Command="{Binding StepScanCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Pause Scan" Command="{Binding PauseScanCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Resume Scan" Command="{Binding ResumeScanCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Tune Now" Command="{Binding TuneNowCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Refresh Devices" Command="{Binding RefreshDevicesCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Apply Tuning" Command="{Binding ApplyDeviceSettingsCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Apply Capture" Command="{Binding ApplyCaptureProfileCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Add Station" Command="{Binding AddSelectedStationToPlanCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Refresh Dashboard" Command="{Binding RefreshDashboardCommand}" Margin="0,0,8,8"/>
+                                <Button Content="Export Report" Command="{Binding ExportReportCommand}" Margin="0,0,8,8"/>
+                            </WrapPanel>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="2*"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0" Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0"><TextBlock Text="Requested Center Hz" FontWeight="Bold"/><TextBox Text="{Binding RequestedCenterFrequencyHz}"/></StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,8,0"><TextBlock Text="Requested Sample Rate" FontWeight="Bold"/><TextBox Text="{Binding RequestedSampleRateSps}"/></StackPanel>
+                                    <StackPanel Grid.Column="2"><TextBlock Text="Requested Bandwidth" FontWeight="Bold"/><TextBox Text="{Binding RequestedBandwidthHz}"/></StackPanel>
+                                </Grid>
+                                <TextBlock Grid.Row="0" Margin="0,64,0,0" Foreground="DimGray" Text="Use Requested Center Hz + Tune Now for manual tuning. Pause Scan holds the receiver on one frequency for listening." TextWrapping="Wrap"/>
+                                <DataGrid Grid.Row="1" ItemsSource="{Binding DetectorGraph.Nodes}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                        <DataGridTextColumn Header="Detector" Binding="{Binding DetectorId}" Width="*"/>
+                                        <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding Enabled}" Width="Auto"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <GroupBox Grid.Row="2" Header="Live Events" Margin="0,8,0,8"><DataGrid ItemsSource="{Binding LiveSession.LiveEvents}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Detector" Binding="{Binding DetectorId}" Width="*"/><DataGridTextColumn Header="Freq" Binding="{Binding AbsoluteFrequencyHz, StringFormat=F0}" Width="*"/><DataGridTextColumn Header="Power" Binding="{Binding PowerDb, StringFormat=F1}" Width="*"/><DataGridTextColumn Header="Conf" Binding="{Binding Confidence, StringFormat=F2}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                                <GroupBox Grid.Row="3" Header="Event History" Margin="0,8,0,8"><DataGrid ItemsSource="{Binding LiveSession.EventHistory}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Frame" Binding="{Binding FrameIndex}" Width="*"/><DataGridTextColumn Header="Detector" Binding="{Binding DetectorId}" Width="*"/><DataGridTextColumn Header="Freq" Binding="{Binding AbsoluteFrequencyHz, StringFormat=F0}" Width="*"/><DataGridTextColumn Header="Power" Binding="{Binding PowerDb, StringFormat=F1}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                                <GroupBox Grid.Row="4" Header="Annotations"><DataGrid ItemsSource="{Binding LiveSession.Annotations}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Label" Binding="{Binding Label}" Width="*"/><DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="2*"/><DataGridTextColumn Header="Freq" Binding="{Binding FrequencyHz, StringFormat=F0}" Width="*"/><DataGridTextColumn Header="Frame" Binding="{Binding FrameIndex}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                            </Grid>
+                        </DockPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Device &amp; Capture">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="Basic device setup with safe defaults for non-expert users." FontSize="18" FontWeight="Bold" Margin="0,0,0,8" Grid.ColumnSpan="2"/>
+                    <GroupBox Header="Device and tuning" Grid.Row="1" Margin="0,0,8,0">
+                        <Grid Margin="8">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,0,8"><TextBlock Text="Radio device" FontWeight="Bold"/><ComboBox ItemsSource="{Binding AvailableDevices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="DisplayName"/></StackPanel>
+                            <TextBlock Grid.Row="1" Text="{Binding SelectedDevice.AvailabilityDetail}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="DarkSlateBlue"/>
+                            <CheckBox Grid.Row="2" Content="Auto-monitor enabled number stations" IsChecked="{Binding AutoMonitorNumberStations}" Margin="0,0,0,8"/>
+                            <CheckBox Grid.Row="3" Content="Record raw IQ archive branch" IsChecked="{Binding RecordRawIq}" Margin="0,0,0,8"/>
+                            <CheckBox Grid.Row="4" Content="Enable scientific capture validation" IsChecked="{Binding EnableScientificCaptureValidation}" Margin="0,0,0,8"/>
+                            <GroupBox Grid.Row="5" Header="Native diagnostics" Margin="0,0,0,8">
+                                <ListBox ItemsSource="{Binding Diagnostics}"/>
+                            </GroupBox>
+                            <GroupBox Grid.Row="6" Header="Current scan plan">
+                                <DataGrid ItemsSource="{Binding LiveSession.ScanPlan}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Center Hz" Binding="{Binding CenterFrequencyHz, StringFormat=F0}" Width="*"/>
+                                        <DataGridTextColumn Header="Dwell Frames" Binding="{Binding DwellFrames}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </GroupBox>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Capture and demod guidance" Grid.Row="1" Grid.Column="1">
+                        <Grid Margin="8">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,0,8"><TextBlock Text="Capture profile" FontWeight="Bold"/><ComboBox ItemsSource="{Binding CaptureProfiles}" SelectedItem="{Binding SelectedCaptureProfile}" DisplayMemberPath="Name"/></StackPanel>
+                            <StackPanel Grid.Row="1" Margin="0,0,0,8"><TextBlock Text="Demodulation family" FontWeight="Bold"/><ComboBox ItemsSource="{Binding DemodulationProfiles}" SelectedItem="{Binding SelectedDemodulationProfile}" DisplayMemberPath="Name"/></StackPanel>
+                            <CheckBox Grid.Row="2" Content="Enable unknown-signal lab hints" IsChecked="{Binding EnableUnknownSignalLab}" Margin="0,0,0,8"/>
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <GroupBox Header="Capture profiles" Margin="0,0,8,0">
+                                    <DataGrid ItemsSource="{Binding CaptureProfiles}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                            <DataGridTextColumn Header="Tap point" Binding="{Binding TapPoint}" Width="*"/>
+                                            <DataGridCheckBoxColumn Header="Raw IQ" Binding="{Binding RequiresRawIq}" Width="Auto"/>
+                                            <DataGridCheckBoxColumn Header="Filters OK" Binding="{Binding AllowFiltering}" Width="Auto"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </GroupBox>
+                                <GroupBox Header="Demod guidance" Grid.Column="1">
+                                    <DataGrid ItemsSource="{Binding DemodulationProfiles}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Mode" Binding="{Binding Name}" Width="*"/>
+                                            <DataGridTextColumn Header="Family" Binding="{Binding Family}" Width="*"/>
+                                            <DataGridTextColumn Header="Recommended" Binding="{Binding RecommendedCapture}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </GroupBox>
+                            </Grid>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+
+            <TabItem Header="Audio">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <GroupBox Header="Audio output routing" Margin="0,0,8,0">
+                        <Grid Margin="8">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <TextBlock Text="Select the listening device for decoded audio and operator alerts." FontWeight="Bold" Margin="0,0,0,8"/>
+                            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                                <TextBlock Text="Output device" FontWeight="Bold"/>
+                                <ComboBox ItemsSource="{Binding AudioOutputDevices}" SelectedItem="{Binding SelectedAudioDevice}" DisplayMemberPath="Name"/>
+                            </StackPanel>
+                            <TextBlock Grid.Row="2" Text="{Binding AudioStatus}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <DataGrid Grid.Row="3" ItemsSource="{Binding AudioOutputDevices}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="*"/>
+                                    <DataGridCheckBoxColumn Header="Default" Binding="{Binding IsDefault}" Width="Auto"/>
+                                    <DataGridCheckBoxColumn Header="Virtual" Binding="{Binding IsVirtual}" Width="Auto"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Audio guidance" Grid.Column="1">
+                        <StackPanel Margin="8">
+                            <TextBlock Text="Use channelized IQ or raw IQ for scientific capture. Use demod audio only for listening and quick review." TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <TextBlock Text="Current demod guidance" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding SelectedDemodulationProfile.Notes}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <WrapPanel>
+                                <Button Content="Refresh audio devices" Command="{Binding RefreshAudioDevicesCommand}" Margin="0,0,8,0"/>
+                                <Button Content="Apply capture" Command="{Binding ApplyCaptureProfileCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Scheduler &amp; Stations">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <GroupBox Header="Scan presets" Margin="0,0,8,0">
+                        <DockPanel Margin="8">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <ComboBox Width="260" ItemsSource="{Binding ScanPresets}" SelectedItem="{Binding SelectedScanPreset}" DisplayMemberPath="Name" Margin="0,0,8,0"/>
+                                <Button Content="Apply preset" Command="{Binding ApplyScanPresetCommand}"/>
+                            </StackPanel>
+                            <DataGrid ItemsSource="{Binding ScanPresets}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Preset" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Start" Binding="{Binding StartHz, StringFormat=F0}" Width="*"/>
+                                    <DataGridTextColumn Header="Stop" Binding="{Binding StopHz, StringFormat=F0}" Width="*"/>
+                                    <DataGridTextColumn Header="Step" Binding="{Binding StepHz, StringFormat=F0}" Width="*"/>
+                                    <DataGridTextColumn Header="Dwell" Binding="{Binding DwellFrames}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </GroupBox>
+                    <GroupBox Header="Number stations watchlist" Grid.Column="1">
+                        <DockPanel Margin="8">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <ComboBox Width="220" ItemsSource="{Binding NumberStations}" SelectedItem="{Binding SelectedNumberStation}" DisplayMemberPath="Name" Margin="0,0,8,0"/>
+                                <Button Content="Add selected station" Command="{Binding AddSelectedStationToPlanCommand}"/>
+                            </StackPanel>
+                            <DataGrid ItemsSource="{Binding NumberStations}" AutoGenerateColumns="False" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="Watch" Binding="{Binding Enabled}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Station" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Mode" Binding="{Binding Mode}" Width="*"/>
+                                    <DataGridTextColumn Header="Frequency" Binding="{Binding FrequencyHz, StringFormat=F0}" Width="*"/>
+                                    <DataGridTextColumn Header="Schedule UTC" Binding="{Binding ScheduleUtc}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Dashboard">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="Analytics Dashboard" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <GroupBox Header="Sessions" Margin="0,0,8,8"><DataGrid ItemsSource="{Binding Dashboard.Sessions}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Session" Binding="{Binding SessionId}" Width="*"/><DataGridTextColumn Header="Device" Binding="{Binding DeviceId}" Width="*"/><DataGridTextColumn Header="Events" Binding="{Binding EventCount}" Width="*"/><DataGridTextColumn Header="Span" Binding="{Binding FrequencySpanText}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                        <GroupBox Grid.Column="1" Header="Detector Trends" Margin="0,0,8,8"><DataGrid ItemsSource="{Binding Dashboard.DetectorTrends}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Detector" Binding="{Binding DetectorId}" Width="*"/><DataGridTextColumn Header="Events" Binding="{Binding EventCount}" Width="*"/><DataGridTextColumn Header="Mean Freq" Binding="{Binding MeanFrequencyText}" Width="*"/><DataGridTextColumn Header="Mean SNR" Binding="{Binding MeanSnrText}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                        <GroupBox Grid.Column="2" Header="Top Occupancy" Margin="0,0,0,8"><DataGrid ItemsSource="{Binding Dashboard.TopOccupancy}" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns><DataGridTextColumn Header="Bin" Binding="{Binding BinFrequencyText}" Width="*"/><DataGridTextColumn Header="Hits" Binding="{Binding HitCount}" Width="*"/><DataGridTextColumn Header="Mean Power" Binding="{Binding MeanPowerText}" Width="*"/></DataGrid.Columns></DataGrid></GroupBox>
+                    </Grid>
+                    <GroupBox Grid.Row="2" Header="Session Timeline">
+                        <DataGrid ItemsSource="{Binding Dashboard.SessionTimeline}" AutoGenerateColumns="False" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Frame" Binding="{Binding FrameIndex}" Width="*"/>
+                                <DataGridTextColumn Header="Detector" Binding="{Binding DetectorId}" Width="*"/>
+                                <DataGridTextColumn Header="Frequency" Binding="{Binding FrequencyHz, StringFormat=F0}" Width="*"/>
+                                <DataGridTextColumn Header="Power" Binding="{Binding PowerDb, StringFormat=F1}" Width="*"/>
+                                <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence, StringFormat=F2}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Activity Log">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="Operator activity log" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <ListBox Grid.Row="1" ItemsSource="{Binding ActivityLog}"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Reports">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="Markdown Report Preview" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBox Grid.Row="1" Text="{Binding Dashboard.ReportPreview.MarkdownPreview}" FontFamily="Consolas" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

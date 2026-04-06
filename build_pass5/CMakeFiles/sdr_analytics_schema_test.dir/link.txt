@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_analytics_schema_test.dir/link.d CMakeFiles/sdr_analytics_schema_test.dir/tests/integration/analytics_schema_test.cpp.o -o sdr_analytics_schema_test  /usr/lib/x86_64-linux-gnu/libsqlite3.so libsdr_platform_telemetry.a

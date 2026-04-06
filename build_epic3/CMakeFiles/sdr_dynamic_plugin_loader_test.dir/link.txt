@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_dynamic_plugin_loader_test.dir/link.d CMakeFiles/sdr_dynamic_plugin_loader_test.dir/tests/integration/dynamic_plugin_loader_test.cpp.o -o sdr_dynamic_plugin_loader_test  libsdr_platform_telemetry.a -ldl libsdr_platform_telemetry.a

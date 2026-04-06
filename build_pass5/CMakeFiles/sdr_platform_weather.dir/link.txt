@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_weather.a CMakeFiles/sdr_platform_weather.dir/platform/weather/src/weather_image_pipeline.cpp.o
+/usr/bin/ranlib libsdr_platform_weather.a

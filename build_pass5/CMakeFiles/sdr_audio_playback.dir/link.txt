@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_audio_playback.a CMakeFiles/sdr_audio_playback.dir/audio/playback/src/wasapi_playback_session.cpp.o
+/usr/bin/ranlib libsdr_audio_playback.a

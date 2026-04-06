@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_audio_devices.a CMakeFiles/sdr_audio_devices.dir/audio/devices/src/audio_device_provider.cpp.o
+/usr/bin/ranlib libsdr_audio_devices.a

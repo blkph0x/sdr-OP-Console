@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_streaming_core.a CMakeFiles/sdr_streaming_core.dir/streaming/core/src/stream_service.cpp.o CMakeFiles/sdr_streaming_core.dir/streaming/core/src/stream_session.cpp.o
+/usr/bin/ranlib libsdr_streaming_core.a

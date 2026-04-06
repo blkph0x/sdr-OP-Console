@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_analytics_interop.a CMakeFiles/sdr_analytics_interop.dir/analytics/interop/src/c_api.cpp.o
+/usr/bin/ranlib libsdr_analytics_interop.a

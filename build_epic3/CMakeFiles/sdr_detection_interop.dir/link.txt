@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_detection_interop.a CMakeFiles/sdr_detection_interop.dir/detection/interop/src/preset_c_api.cpp.o
+/usr/bin/ranlib libsdr_detection_interop.a

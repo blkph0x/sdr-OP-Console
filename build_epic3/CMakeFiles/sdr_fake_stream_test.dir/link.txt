@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_fake_stream_test.dir/link.d CMakeFiles/sdr_fake_stream_test.dir/tests/integration/fake_stream_test.cpp.o -o sdr_fake_stream_test  libsdr_devices_fake.a libsdr_devices_core.a

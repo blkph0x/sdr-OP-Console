@@ -1,0 +1,11 @@
+sdr_signal_classifier_test 1 0.0200144
+sdr_decoder_arbitration_test 1 0.0170194
+sdr_smart_scan_scheduler_test 1 0.0163241
+sdr_geo_timing_service_test 1 0.0169132
+sdr_satellite_pass_service_test 1 0.0147066
+sdr_transmission_window_database_test 1 0.0154263
+sdr_voice_routing_service_test 1 0.0157036
+sdr_weather_image_pipeline_test 1 0.0183562
+sdr_intelligent_signal_pipeline_test 1 0.0161241
+sdr_external_decoder_bridge_test 1 0.0162829
+---

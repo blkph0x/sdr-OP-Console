@@ -1,0 +1,5 @@
+#include "sdr/analytics/interop/c_api.hpp"
+#include "sdr/analytics/db/sqlite_store.hpp"
+#include <cassert>
+#include <filesystem>
+int main(){ namespace fs=std::filesystem; const auto db_path=fs::temp_directory_path()/"sdr_analytics_bridge_fuzz_test.db"; fs::remove(db_path); sdr::analytics::db::SqliteSessionStore store(db_path); store.insert_session({"session-fuzz","fake-001","2026-04-01T00:00:00Z",100e6,2e6}); size_t count=0; assert(sdr_query_session_summaries(nullptr,nullptr,0,&count)==SDR_ANALYTICS_ERROR_INVALID_ARGUMENT); SdrSessionSummaryC rows[2]{}; rows[0].struct_size=sizeof(SdrSessionSummaryC)-1; rows[0].abi_version=SDR_ANALYTICS_BRIDGE_ABI_VERSION; assert(sdr_query_session_summaries(db_path.string().c_str(),rows,2,&count)==SDR_ANALYTICS_ERROR_ABI_MISMATCH); rows[0].struct_size=sizeof(SdrSessionSummaryC); rows[0].abi_version=SDR_ANALYTICS_BRIDGE_ABI_VERSION; assert(sdr_load_replay_workspace(db_path.string().c_str(),nullptr,nullptr,nullptr,0,nullptr,nullptr,0,nullptr)==SDR_ANALYTICS_ERROR_INVALID_ARGUMENT); assert(sdr_query_top_occupancy(db_path.string().c_str(),nullptr,0,&count)==SDR_ANALYTICS_OK); assert(count==0); return 0; }

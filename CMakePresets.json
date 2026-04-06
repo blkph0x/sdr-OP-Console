@@ -1,0 +1,21 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 20, "patch": 0 },
+  "configurePresets": [
+    {"name":"base","hidden":true,"generator":"Ninja","binaryDir":"${sourceDir}/out/build/${presetName}","cacheVariables":{"CMAKE_CXX_STANDARD":"20","SDR_BUILD_TESTS":"ON"}},
+    {"name":"linux-debug","inherits":"base","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug"}},
+    {"name":"linux-release","inherits":"base","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"vs2022-x64-debug","generator":"Visual Studio 17 2022","architecture":{"value":"x64","strategy":"external"},"binaryDir":"${sourceDir}/out/build/${presetName}","cacheVariables":{"CMAKE_CXX_STANDARD":"20","SDR_BUILD_TESTS":"ON"}},
+    {"name":"vs2022-x64-release","generator":"Visual Studio 17 2022","architecture":{"value":"x64","strategy":"external"},"binaryDir":"${sourceDir}/out/build/${presetName}","cacheVariables":{"CMAKE_CXX_STANDARD":"20","SDR_BUILD_TESTS":"ON"}}
+  ],
+  "buildPresets": [
+    {"name":"linux-debug","configurePreset":"linux-debug"},
+    {"name":"linux-release","configurePreset":"linux-release"},
+    {"name":"vs2022-x64-debug","configurePreset":"vs2022-x64-debug","configuration":"Debug"},
+    {"name":"vs2022-x64-release","configurePreset":"vs2022-x64-release","configuration":"Release"}
+  ],
+  "testPresets": [
+    {"name":"linux-debug","configurePreset":"linux-debug","output":{"outputOnFailure":true}},
+    {"name":"vs2022-x64-debug","configurePreset":"vs2022-x64-debug","configuration":"Debug","output":{"outputOnFailure":true}}
+  ]
+}

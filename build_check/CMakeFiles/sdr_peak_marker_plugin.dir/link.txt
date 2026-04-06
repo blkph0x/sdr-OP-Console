@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -Wl,--dependency-file=CMakeFiles/sdr_peak_marker_plugin.dir/link.d -shared -Wl,-soname,peak_marker_plugin.so -o peak_marker_plugin.so CMakeFiles/sdr_peak_marker_plugin.dir/plugins/samples/src/peak_marker_plugin_export.cpp.o  libsdr_platform_telemetry.a

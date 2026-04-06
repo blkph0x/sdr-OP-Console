@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_timing.a CMakeFiles/sdr_platform_timing.dir/platform/timing/src/smart_scan_scheduler.cpp.o
+/usr/bin/ranlib libsdr_platform_timing.a

@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_session_bundle_exporter_test.dir/link.d CMakeFiles/sdr_session_bundle_exporter_test.dir/tests/integration/session_bundle_exporter_test.cpp.o -o sdr_session_bundle_exporter_test  /usr/lib/x86_64-linux-gnu/libsqlite3.so libsdr_platform_telemetry.a

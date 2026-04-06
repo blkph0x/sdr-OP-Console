@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_audio.a CMakeFiles/sdr_platform_audio.dir/platform/audio/src/voice_routing_service.cpp.o
+/usr/bin/ranlib libsdr_platform_audio.a

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_config.a CMakeFiles/sdr_platform_config.dir/platform/config/src/app_config.cpp.o
+/usr/bin/ranlib libsdr_platform_config.a

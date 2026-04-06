@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_integration.a CMakeFiles/sdr_platform_integration.dir/platform/integration/src/intelligent_signal_pipeline.cpp.o
+/usr/bin/ranlib libsdr_platform_integration.a

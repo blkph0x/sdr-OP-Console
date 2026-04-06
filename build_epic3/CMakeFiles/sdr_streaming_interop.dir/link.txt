@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_streaming_interop.a CMakeFiles/sdr_streaming_interop.dir/streaming/interop/src/session_c_api.cpp.o
+/usr/bin/ranlib libsdr_streaming_interop.a

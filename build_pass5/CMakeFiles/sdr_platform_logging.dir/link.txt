@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_logging.a CMakeFiles/sdr_platform_logging.dir/platform/logging/src/logger.cpp.o
+/usr/bin/ranlib libsdr_platform_logging.a

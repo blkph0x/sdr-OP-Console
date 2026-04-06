@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/audio_runtime_smoke.dir/link.d CMakeFiles/audio_runtime_smoke.dir/tests/audio_runtime_smoke.cpp.o -o audio_runtime_smoke  libsdr_audio_devices.a libsdr_audio_playback.a

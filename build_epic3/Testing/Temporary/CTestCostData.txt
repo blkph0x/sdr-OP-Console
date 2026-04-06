@@ -1,0 +1,4 @@
+sdr_signal_classifier_test 2 0.00895234
+sdr_decoder_arbitration_test 2 0.00752761
+sdr_smart_scan_scheduler_test 1 0.01496
+---

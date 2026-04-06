@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_telemetry.a CMakeFiles/sdr_platform_telemetry.dir/platform/telemetry/src/telemetry_bus.cpp.o
+/usr/bin/ranlib libsdr_platform_telemetry.a

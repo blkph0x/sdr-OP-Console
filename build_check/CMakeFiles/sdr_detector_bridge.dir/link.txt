@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -Wl,--dependency-file=CMakeFiles/sdr_detector_bridge.dir/link.d -shared -Wl,-soname,sdr_detector_bridge.so -o sdr_detector_bridge.so CMakeFiles/sdr_detector_bridge.dir/detection/interop/src/preset_c_api.cpp.o

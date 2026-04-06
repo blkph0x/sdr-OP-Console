@@ -1,0 +1,10 @@
+<UserControl x:Class="Sdr.WindowsShell.AudioSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <StackPanel>
+            <TextBlock FontSize="18" FontWeight="Bold" Text="Audio Output" Margin="0,0,0,8"/>
+            <ComboBox ItemsSource="{Binding OutputDevices}" DisplayMemberPath="Name" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_detector_preset_test.dir/link.d CMakeFiles/sdr_detector_preset_test.dir/tests/integration/detector_preset_test.cpp.o -o sdr_detector_preset_test

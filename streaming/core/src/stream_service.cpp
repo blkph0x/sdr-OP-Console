@@ -1,0 +1,17 @@
+#include "sdr/streaming/core/stream_service.hpp"
+using namespace sdr::streaming::core;
+StreamSession::StreamSession(devices::core::DeviceRegistry& registry, devices::core::DeviceInfo info, StreamSessionConfig cfg, StreamWatchdogPolicy wp, platform::telemetry::TelemetryBus& bus)
+: registry_(registry), info_(std::move(info)), cfg_(std::move(cfg)), policy_(wp), bus_(bus) {
+    snapshot_.device_id = info_.id;
+    snapshot_.center_frequency_hz = cfg_.center_frequency_hz;
+    snapshot_.sample_rate_sps = cfg_.sample_rate_sps;
+    snapshot_.bandwidth_hz = cfg_.bandwidth_hz;
+}
+StreamSession::~StreamSession(){ stop(); }
+void StreamSession::start(){ if(snapshot_.state==StreamSessionState::streaming) return; dev_ = registry_.create(cfg_.backend_name.empty()?info_.backend:cfg_.backend_name, info_); dev_->open(); dev_->set_center_frequency(snapshot_.center_frequency_hz); dev_->set_sample_rate(snapshot_.sample_rate_sps); dev_->set_bandwidth(snapshot_.bandwidth_hz); rx_=dev_->create_rx_stream(); rx_->start(); snapshot_.state=StreamSessionState::streaming; }
+void StreamSession::stop(){ if(rx_) rx_->stop(); if(dev_) dev_->close(); rx_.reset(); dev_.reset(); snapshot_.state=StreamSessionState::stopped; }
+void StreamSession::retune(double hz){ if(snapshot_.state!=StreamSessionState::streaming) throw std::runtime_error("invalid state"); snapshot_.center_frequency_hz=hz; if(dev_) dev_->set_center_frequency(hz); }
+void StreamSession::restart_stream(){ if(rx_) rx_->stop(); rx_.reset(); if(dev_) { try { rx_=dev_->create_rx_stream(); rx_->start(); snapshot_.restart_count++; watchdog_.restart_count++; watchdog_.last_read_triggered_restart=true; watchdog_.consecutive_empty_reads=0; } catch(...) { snapshot_.state=StreamSessionState::error; throw; } } }
+sdr::devices::core::StreamReadResult StreamSession::read(sdr::dsp::core::ComplexBuffer& buffer){ watchdog_.last_read_triggered_restart=false; if(snapshot_.state!=StreamSessionState::streaming) throw std::runtime_error("invalid state"); auto result = rx_->read(buffer.span()); if(result.samples_read==0){ watchdog_.consecutive_empty_reads++; if(watchdog_.consecutive_empty_reads>=policy_.max_consecutive_empty_reads){ if(watchdog_.restart_count < policy_.max_restart_attempts){ restart_stream(); } else { snapshot_.state=StreamSessionState::error; throw std::runtime_error("watchdog exhausted"); } } return result; } watchdog_.consecutive_empty_reads=0; snapshot_.total_samples_read += result.samples_read; if(result.overflowed) snapshot_.overflow_count++; last_timestamp_ = result.hardware_timestamp; snapshot_.last_hardware_timestamp = result.hardware_timestamp; return result; }
+StreamPacket StreamSession::read_packet(){ StreamPacket p(cfg_.read_batch_size); auto res = read(p.samples); p.metadata.sample_count = res.samples_read; p.metadata.overflowed = res.overflowed; p.metadata.packet_sequence = ++snapshot_.packet_count; p.metadata.dropped_samples = res.overflowed ? 1 : 0; snapshot_.dropped_samples_total += p.metadata.dropped_samples; if(res.samples_read>0){ p.metadata.last_sample_timestamp = res.hardware_timestamp; p.metadata.first_sample_timestamp = res.hardware_timestamp - res.samples_read + 1; } return p; }
+std::shared_ptr<StreamSession> StreamService::create_session(const devices::core::DeviceInfo& info, StreamSessionConfig cfg, StreamWatchdogPolicy wp){ return std::make_shared<StreamSession>(registry_, info, std::move(cfg), wp, bus_); }

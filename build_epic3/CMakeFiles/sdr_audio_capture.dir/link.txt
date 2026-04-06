@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_audio_capture.a CMakeFiles/sdr_audio_capture.dir/audio/capture/src/wasapi_capture_session.cpp.o
+/usr/bin/ranlib libsdr_audio_capture.a

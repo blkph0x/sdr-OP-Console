@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_decoders_core.a CMakeFiles/sdr_decoders_core.dir/decoders/core/src/decoder_types.cpp.o CMakeFiles/sdr_decoders_core.dir/decoders/core/src/decoder_registry.cpp.o CMakeFiles/sdr_decoders_core.dir/decoders/core/src/decoder_runtime.cpp.o CMakeFiles/sdr_decoders_core.dir/decoders/core/src/trunking_runtime.cpp.o
+/usr/bin/ranlib libsdr_decoders_core.a

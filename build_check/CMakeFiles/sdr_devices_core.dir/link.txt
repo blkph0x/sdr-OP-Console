@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_devices_core.a CMakeFiles/sdr_devices_core.dir/devices/core/src/device_registry.cpp.o
+/usr/bin/ranlib libsdr_devices_core.a

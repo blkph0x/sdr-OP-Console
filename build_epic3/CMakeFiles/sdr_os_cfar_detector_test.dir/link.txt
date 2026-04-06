@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sdr_os_cfar_detector_test.dir/link.d CMakeFiles/sdr_os_cfar_detector_test.dir/tests/integration/os_cfar_detector_test.cpp.o -o sdr_os_cfar_detector_test  libsdr_platform_telemetry.a

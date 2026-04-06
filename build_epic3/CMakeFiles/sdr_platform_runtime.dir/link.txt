@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_platform_runtime.a CMakeFiles/sdr_platform_runtime.dir/platform/runtime/src/service_lifecycle.cpp.o
+/usr/bin/ranlib libsdr_platform_runtime.a
